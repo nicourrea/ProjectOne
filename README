@@ -1,0 +1,29 @@
+# PCA and FLD for Analyzing Human Faces
+This project uses Principal Component Analysis (PCA) and Fisher Linear Discriminant (FLD) to analyze, reconstruct, synthesize, and classify human faces. The dataset contains 1000 aligned face images (128×128) with 68 landmark points per image. The project demonstrates dimensionality reduction with PCA on both appearance and geometry, visualization of eigenfaces and eigen-warpings, face reconstruction with and without alignment, random face synthesis using PCA, and gender classification using FLD on combined PCA features. To run the project, first install the required dependencies:
+
+
+```bash
+pip install numpy scipy scikit-image scikit-learn matplotlib imageio opencv-python
+python3 projectOne.py \
+  --images ./data/images \
+  --landmarks ./data/landmarks \
+  --male_images ./data/male_images \
+  --female_images ./data/female_images \
+  --male_landmarks ./data/male_landmarks \
+  --female_landmarks ./data/female_landmarks \
+  --outdir ./outputs
+
+  # The following important figures and results are generated in the ./outputs folder: 
+  #appearance_mean.png — Mean face of the dataset, 
+  #eigenfaces_first10.png — First 10 appearance eigenfaces,
+  # eigenwarping_*.png — First 10 geometric eigen-warpings,
+  # recon_noalign_10pairs_K50.png — Reconstructions without alignment,
+  # recon_combined_20pairs_K50.png — Reconstructions with alignment,
+  # error_curve_noalign.png — Reconstruction error curve (unaligned),
+  # error_curve_combined.png — Reconstruction error curve (aligned),
+  # error_curve_landmarks.png — Landmark reconstruction error,
+  # synthesized_50.png — 50 randomly generated faces,
+  # scatter_geom_pca2.png — Gender separation using geometric PCA features,
+  # scatter_app_pca2.png — Gender separation using appearance PCA features,
+  # scatter_combined_pca2.png — Gender separation using combined PCA features,
+  # and fld_results.txt — FLD classification accuracy (92.5%).

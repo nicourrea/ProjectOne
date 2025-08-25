@@ -1,0 +1,1 @@
+FLD test accuracy (combined 60D features): 0.9250
